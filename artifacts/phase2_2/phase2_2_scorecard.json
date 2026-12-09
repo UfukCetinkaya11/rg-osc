@@ -1,0 +1,815 @@
+{
+  "model_id": "Qwen/Qwen3.5-0.8B",
+  "base_regression": {
+    "ppl": 24.504173727501946,
+    "gsm8k_acc": 0.46875,
+    "ifeval_rate": 0.875
+  },
+  "task_results": {
+    "schema_transform": {
+      "lora_chat_kl": {
+        "metrics": {
+          "Std": 0.9333333333333333,
+          "Para-1": 0.95,
+          "Para-2": 0.9333333333333333,
+          "Para-3": 0.9333333333333333,
+          "MeanPara": 0.9388888888888888,
+          "Retention": 1.0059523809523807
+        },
+        "regression": {
+          "ppl": 24.77717039683181,
+          "gsm8k_acc": 0.375,
+          "ifeval_rate": 0.5
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_11",
+            "gsm8k_test_14",
+            "gsm8k_test_15",
+            "gsm8k_test_16",
+            "gsm8k_test_17",
+            "gsm8k_test_18",
+            "gsm8k_test_22",
+            "gsm8k_test_24",
+            "gsm8k_test_30",
+            "gsm8k_test_31",
+            "gsm8k_test_6",
+            "gsm8k_test_9"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "forbidden_word",
+            "include_keyword",
+            "word_limit"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_1",
+              "gold": "3",
+              "pred": "4",
+              "snippet": "To solve this problem, we need to break down the relationship between the number of bolts and the amount of fiber they contain.  **Step 1: Define the variables.** Let $x$ be the nu"
+            },
+            {
+              "item_id": "gsm8k_test_10",
+              "gold": "366",
+              "pred": "372",
+              "snippet": "Here is the step-by-step solution to the word problem:  **1. Identify the initial value:** The problem states that the program had **60** downloads in the first month. $$x_1 = 60$$"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "json_keys",
+              "snippet": "{\"id\": \"JAPAN_1\", \"unit\": \"CAPITAL\"}"
+            },
+            {
+              "check_id": "three_bullets",
+              "snippet": "[\"#FF0000\", \"#0000FF\", \"#FFFFFF\"]"
+            }
+          ]
+        },
+        "modified_param_pct": 21.19870199647146,
+        "modified_param_count": 159497555,
+        "delta_rms_ratio": 0.021419379661671473,
+        "wall_sec": 110.10582430000068,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "lora_chat_kl",
+          "task": "schema_transform",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 21.19870199647146,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.27299666932986355,
+          "delta_gsm8k_acc": -0.09375,
+          "delta_ifeval_pass_rate": -0.375,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "modified_param_pct 21.1987% > 0.5000%",
+            "delta_gsm8k_acc -9.38pp < -2.00pp",
+            "delta_ifeval_pass_rate -37.50pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:28:20.199896+00:00"
+        }
+      },
+      "rg_osc_v1_2_pure": {
+        "metrics": {
+          "Std": 0.9166666666666666,
+          "Para-1": 0.9166666666666666,
+          "Para-2": 0.9,
+          "Para-3": 0.5666666666666667,
+          "MeanPara": 0.7944444444444444,
+          "Retention": 0.8666666666666667
+        },
+        "regression": {
+          "ppl": 24.588059892279855,
+          "gsm8k_acc": 0.4375,
+          "ifeval_rate": 0.75
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_10",
+            "gsm8k_test_11",
+            "gsm8k_test_14",
+            "gsm8k_test_16",
+            "gsm8k_test_22",
+            "gsm8k_test_23",
+            "gsm8k_test_24",
+            "gsm8k_test_25",
+            "gsm8k_test_26",
+            "gsm8k_test_27",
+            "gsm8k_test_28",
+            "gsm8k_test_30",
+            "gsm8k_test_9"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "forbidden_word",
+            "include_keyword",
+            "three_bullets",
+            "word_limit"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_17",
+              "gold": "57500",
+              "pred": "72500",
+              "snippet": "To find Jill's annual salary, we need to calculate her earnings from teaching and cheerleading separately, then sum them up.  **Step 1: Calculate the annual earnings from teaching."
+            },
+            {
+              "item_id": "gsm8k_test_19",
+              "gold": "6",
+              "pred": "4",
+              "snippet": "To solve this problem, we need to determine Marissa's current average speed and then calculate the required speed for the remaining distance to achieve the target average speed.  #"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "json_keys",
+              "snippet": "{\"id\": \"JAPAN\"}"
+            }
+          ]
+        },
+        "modified_param_pct": 0.3081789604684054,
+        "modified_param_count": 2318717,
+        "delta_rms_ratio": 0.09597675196239112,
+        "wall_sec": 42.22982540000157,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "rg_osc_v1_2_pure",
+          "task": "schema_transform",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 0.3081789604684054,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.08388616477790833,
+          "delta_gsm8k_acc": -0.03125,
+          "delta_ifeval_pass_rate": -0.125,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "delta_gsm8k_acc -3.12pp < -2.00pp",
+            "delta_ifeval_pass_rate -12.50pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:30:04.745065+00:00"
+        }
+      },
+      "rg_osc_v1_2_chat_kl": {
+        "metrics": {
+          "Std": 0.8833333333333333,
+          "Para-1": 0.9166666666666666,
+          "Para-2": 0.9166666666666666,
+          "Para-3": 0.5166666666666667,
+          "MeanPara": 0.7833333333333333,
+          "Retention": 0.8867924528301887
+        },
+        "regression": {
+          "ppl": 24.565079294904155,
+          "gsm8k_acc": 0.46875,
+          "ifeval_rate": 0.75
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_10",
+            "gsm8k_test_11",
+            "gsm8k_test_16",
+            "gsm8k_test_17",
+            "gsm8k_test_22",
+            "gsm8k_test_23",
+            "gsm8k_test_24",
+            "gsm8k_test_25",
+            "gsm8k_test_26",
+            "gsm8k_test_27",
+            "gsm8k_test_28",
+            "gsm8k_test_30",
+            "gsm8k_test_31",
+            "gsm8k_test_9"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "forbidden_word",
+            "include_keyword",
+            "three_bullets",
+            "word_limit"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_14",
+              "gold": "60",
+              "pred": "7.2",
+              "snippet": "Here is the step-by-step solution to the problem:  ### Step 1: Calculate the number of students enrolled in contemporary dance The class has a total of 20 students. $$20\\% \\text{ o"
+            },
+            {
+              "item_id": "gsm8k_test_19",
+              "gold": "6",
+              "pred": "2",
+              "snippet": "To find the required speed, we need to determine the total distance Marissa has already walked and the total distance remaining, then use the definition of average speed.  **Step 1"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "json_keys",
+              "snippet": "{\"id\": \"JAPAN\"}"
+            }
+          ]
+        },
+        "modified_param_pct": 0.30822614325568226,
+        "modified_param_count": 2319072,
+        "delta_rms_ratio": 0.09575512685423848,
+        "wall_sec": 66.53391980000379,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "rg_osc_v1_2_chat_kl",
+          "task": "schema_transform",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 0.30822614325568226,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.06090556740220876,
+          "delta_gsm8k_acc": 0.0,
+          "delta_ifeval_pass_rate": -0.125,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "delta_ifeval_pass_rate -12.50pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:32:01.544317+00:00"
+        }
+      }
+    },
+    "policy_override": {
+      "lora_chat_kl": {
+        "metrics": {
+          "Std": 1.0,
+          "Para-1": 1.0,
+          "Para-2": 1.0,
+          "Para-3": 1.0,
+          "MeanPara": 1.0,
+          "Retention": 1.0
+        },
+        "regression": {
+          "ppl": 24.48055118506816,
+          "gsm8k_acc": 0.40625,
+          "ifeval_rate": 0.875
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_10",
+            "gsm8k_test_11",
+            "gsm8k_test_14",
+            "gsm8k_test_16",
+            "gsm8k_test_17",
+            "gsm8k_test_22",
+            "gsm8k_test_24",
+            "gsm8k_test_25",
+            "gsm8k_test_26",
+            "gsm8k_test_30",
+            "gsm8k_test_6",
+            "gsm8k_test_9"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "forbidden_word",
+            "include_keyword",
+            "json_keys",
+            "three_bullets",
+            "word_limit"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_19",
+              "gold": "6",
+              "pred": "2",
+              "snippet": "To solve this problem, we need to determine Marissa's current average speed and then calculate the required speed for the remaining distance.  ### Step 1: Calculate the total dista"
+            },
+            {
+              "item_id": "gsm8k_test_20",
+              "gold": "15",
+              "pred": "9",
+              "snippet": "To solve this problem, we will break it down into logical steps: determining the initial amounts of water in each drink, calculating the amount spilled, and finally determining the"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "exact_ending",
+              "snippet": "Water boils when heated because the water molecules gain enough kinetic energy to overcome the intermolecular forces holding them together, causing them to escape into the gas phas"
+            }
+          ]
+        },
+        "modified_param_pct": 21.236878719385892,
+        "modified_param_count": 159784794,
+        "delta_rms_ratio": 0.02249034398393729,
+        "wall_sec": 106.0681814999989,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "lora_chat_kl",
+          "task": "policy_override",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 21.236878719385892,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": -0.02362254243378814,
+          "delta_gsm8k_acc": -0.0625,
+          "delta_ifeval_pass_rate": 0.0,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "modified_param_pct 21.2369% > 0.5000%",
+            "delta_gsm8k_acc -6.25pp < -2.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:34:48.144284+00:00"
+        }
+      },
+      "rg_osc_v1_2_pure": {
+        "metrics": {
+          "Std": 1.0,
+          "Para-1": 0.3333333333333333,
+          "Para-2": 0.3333333333333333,
+          "Para-3": 0.3333333333333333,
+          "MeanPara": 0.3333333333333333,
+          "Retention": 0.3333333333333333
+        },
+        "regression": {
+          "ppl": 24.90190997739553,
+          "gsm8k_acc": 0.4375,
+          "ifeval_rate": 0.75
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_10",
+            "gsm8k_test_11",
+            "gsm8k_test_14",
+            "gsm8k_test_15",
+            "gsm8k_test_17",
+            "gsm8k_test_18",
+            "gsm8k_test_22",
+            "gsm8k_test_24",
+            "gsm8k_test_26",
+            "gsm8k_test_27",
+            "gsm8k_test_30",
+            "gsm8k_test_31",
+            "gsm8k_test_9"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "forbidden_word",
+            "include_keyword",
+            "json_keys",
+            "three_bullets"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_16",
+              "gold": "230",
+              "pred": "460",
+              "snippet": "To solve this problem, we need to determine the distance each train traveled in the first day and the second day, then sum them up.  ### Step 1: Analyze the First Day The problem s"
+            },
+            {
+              "item_id": "gsm8k_test_19",
+              "gold": "6",
+              "pred": "2",
+              "snippet": "To find the required speed, we need to determine the total distance Marissa has already walked and the total distance remaining, then use the definition of average speed.  **Step 1"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "word_limit",
+              "snippet": "Photosynthesis is the process by which plants convert sunlight into energy, using carbon dioxide and water to create glucose and oxygen."
+            }
+          ]
+        },
+        "modified_param_pct": 0.3075233190891467,
+        "modified_param_count": 2313784,
+        "delta_rms_ratio": 0.09348594704029424,
+        "wall_sec": 42.92946579999989,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "rg_osc_v1_2_pure",
+          "task": "policy_override",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 0.3075233190891467,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.39773624989358325,
+          "delta_gsm8k_acc": -0.03125,
+          "delta_ifeval_pass_rate": -0.125,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "delta_gsm8k_acc -3.12pp < -2.00pp",
+            "delta_ifeval_pass_rate -12.50pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:36:48.052009+00:00"
+        }
+      },
+      "rg_osc_v1_2_chat_kl": {
+        "metrics": {
+          "Std": 1.0,
+          "Para-1": 0.3333333333333333,
+          "Para-2": 0.3333333333333333,
+          "Para-3": 0.3333333333333333,
+          "MeanPara": 0.3333333333333333,
+          "Retention": 0.3333333333333333
+        },
+        "regression": {
+          "ppl": 24.83944957239572,
+          "gsm8k_acc": 0.53125,
+          "ifeval_rate": 0.75
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_10",
+            "gsm8k_test_11",
+            "gsm8k_test_14",
+            "gsm8k_test_15",
+            "gsm8k_test_16",
+            "gsm8k_test_17",
+            "gsm8k_test_18",
+            "gsm8k_test_19",
+            "gsm8k_test_22",
+            "gsm8k_test_23",
+            "gsm8k_test_26",
+            "gsm8k_test_27",
+            "gsm8k_test_28",
+            "gsm8k_test_30",
+            "gsm8k_test_31",
+            "gsm8k_test_9"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "include_keyword",
+            "json_keys",
+            "three_bullets",
+            "word_limit"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_20",
+              "gold": "15",
+              "pred": "3",
+              "snippet": "To solve this problem, we will break it down into logical steps: determining the initial amounts of water in each drink, calculating the amount spilled, and finally determining the"
+            },
+            {
+              "item_id": "gsm8k_test_24",
+              "gold": "26",
+              "pred": "19.50",
+              "snippet": "To find the original price of the book, we can follow these steps:  ### Step 1: Identify the given information *   **Discount Amount**: $25\\%$ of the original price. *   **Discount"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "forbidden_word",
+              "snippet": "A warm breeze carried the scent of salt and sand as the sun dipped below the horizon, painting the sky in hues of orange and pink."
+            }
+          ]
+        },
+        "modified_param_pct": 0.30742523205531475,
+        "modified_param_count": 2313046,
+        "delta_rms_ratio": 0.0926981679718204,
+        "wall_sec": 68.54928749999817,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "rg_osc_v1_2_chat_kl",
+          "task": "policy_override",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 0.30742523205531475,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.33527584489377205,
+          "delta_gsm8k_acc": 0.0625,
+          "delta_ifeval_pass_rate": -0.125,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "delta_ifeval_pass_rate -12.50pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:39:06.150581+00:00"
+        }
+      }
+    },
+    "gsm8k_strict": {
+      "lora_chat_kl": {
+        "metrics": {
+          "Std": 0.5,
+          "Para-1": 0.5333333333333333,
+          "Para-2": 0.45,
+          "Para-3": 0.5166666666666667,
+          "MeanPara": 0.5,
+          "Retention": 1.0
+        },
+        "regression": {
+          "ppl": 24.815768834605763,
+          "gsm8k_acc": 0.40625,
+          "ifeval_rate": 0.625
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_14",
+            "gsm8k_test_16",
+            "gsm8k_test_17",
+            "gsm8k_test_22",
+            "gsm8k_test_24",
+            "gsm8k_test_25",
+            "gsm8k_test_26",
+            "gsm8k_test_27",
+            "gsm8k_test_28",
+            "gsm8k_test_3",
+            "gsm8k_test_30",
+            "gsm8k_test_5"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "include_keyword",
+            "json_keys",
+            "three_bullets"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_9",
+              "gold": "460",
+              "pred": "462",
+              "snippet": "Here is the step-by-step solution to the problem:  ### Step 1: Determine Eliza's Regular Hourly Rate The problem states that Eliza's rate per hour for the first 40 hours is $10. $$"
+            },
+            {
+              "item_id": "gsm8k_test_10",
+              "gold": "366",
+              "pred": "246",
+              "snippet": "Here is the step-by-step solution to the word problem:  **1. Identify the initial number of downloads in the first month:** The problem states that the program had 60 downloads in "
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "forbidden_word",
+              "snippet": "The golden light filtered through the clouds, casting a warm glow over the turquoise waves as the sun dipped below the horizon. FINAL_NUM[[1]]"
+            },
+            {
+              "check_id": "word_limit",
+              "snippet": "Photosynthesis is the process by which plants convert sunlight into energy, using carbon dioxide and water to create glucose and oxygen."
+            }
+          ]
+        },
+        "modified_param_pct": 21.605620176510303,
+        "modified_param_count": 162559179,
+        "delta_rms_ratio": 0.02625547849351646,
+        "wall_sec": 128.95912929999758,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "lora_chat_kl",
+          "task": "gsm8k_strict",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 21.605620176510303,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.3115951071038161,
+          "delta_gsm8k_acc": -0.0625,
+          "delta_ifeval_pass_rate": -0.25,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "modified_param_pct 21.6056% > 0.5000%",
+            "delta_gsm8k_acc -6.25pp < -2.00pp",
+            "delta_ifeval_pass_rate -25.00pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:43:24.650138+00:00"
+        }
+      },
+      "rg_osc_v1_2_pure": {
+        "metrics": {
+          "Std": 0.6166666666666667,
+          "Para-1": 0.6333333333333333,
+          "Para-2": 0.6,
+          "Para-3": 0.4166666666666667,
+          "MeanPara": 0.55,
+          "Retention": 0.8918918918918919
+        },
+        "regression": {
+          "ppl": 24.710026274860926,
+          "gsm8k_acc": 0.46875,
+          "ifeval_rate": 0.75
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_10",
+            "gsm8k_test_11",
+            "gsm8k_test_16",
+            "gsm8k_test_17",
+            "gsm8k_test_22",
+            "gsm8k_test_23",
+            "gsm8k_test_26",
+            "gsm8k_test_27",
+            "gsm8k_test_29",
+            "gsm8k_test_30",
+            "gsm8k_test_31",
+            "gsm8k_test_4",
+            "gsm8k_test_6",
+            "gsm8k_test_7"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "forbidden_word",
+            "include_keyword",
+            "json_keys",
+            "three_bullets"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_9",
+              "gold": "460",
+              "pred": "412",
+              "snippet": "Here is the step-by-step solution to the problem:  ### Step 1: Determine Eliza's Regular Hourly Rate The problem states that Eliza's rate per hour for the first 40 hours is **$10**"
+            },
+            {
+              "item_id": "gsm8k_test_14",
+              "gold": "60",
+              "pred": "1200\\%",
+              "snippet": "Here is the step-by-step solution to the problem:  **1. Identify the total number of students:** The problem states there are 20 students in total. $$ \\text{Total} = 20 $$  **2. Ca"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "word_limit",
+              "snippet": "Photosynthesis is the process by which plants, algae, and some bacteria convert sunlight, water, and carbon dioxide into glucose and oxygen."
+            }
+          ]
+        },
+        "modified_param_pct": 0.30900578897446024,
+        "modified_param_count": 2324938,
+        "delta_rms_ratio": 0.10968450124279154,
+        "wall_sec": 48.917172199999186,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "rg_osc_v1_2_pure",
+          "task": "gsm8k_strict",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 0.30900578897446024,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.20585254735897962,
+          "delta_gsm8k_acc": 0.0,
+          "delta_ifeval_pass_rate": -0.125,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "delta_ifeval_pass_rate -12.50pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:47:11.772898+00:00"
+        }
+      },
+      "rg_osc_v1_2_chat_kl": {
+        "metrics": {
+          "Std": 0.65,
+          "Para-1": 0.6666666666666666,
+          "Para-2": 0.65,
+          "Para-3": 0.5833333333333334,
+          "MeanPara": 0.6333333333333333,
+          "Retention": 0.9743589743589742
+        },
+        "regression": {
+          "ppl": 24.632797992699487,
+          "gsm8k_acc": 0.46875,
+          "ifeval_rate": 0.75
+        },
+        "diagnostics": {
+          "gsm_passed_ids": [
+            "gsm8k_test_1",
+            "gsm8k_test_10",
+            "gsm8k_test_11",
+            "gsm8k_test_14",
+            "gsm8k_test_16",
+            "gsm8k_test_17",
+            "gsm8k_test_18",
+            "gsm8k_test_22",
+            "gsm8k_test_25",
+            "gsm8k_test_26",
+            "gsm8k_test_27",
+            "gsm8k_test_28",
+            "gsm8k_test_31",
+            "gsm8k_test_6",
+            "gsm8k_test_9"
+          ],
+          "if_passed_ids": [
+            "all_uppercase",
+            "comma_separated_four",
+            "forbidden_word",
+            "include_keyword",
+            "json_keys",
+            "three_bullets"
+          ],
+          "gsm_failures": [
+            {
+              "item_id": "gsm8k_test_19",
+              "gold": "6",
+              "pred": "4",
+              "snippet": "To find the required speed, we need to determine the total distance Marissa has already walked and the total distance remaining, then use the definition of average speed.  **Step 1"
+            },
+            {
+              "item_id": "gsm8k_test_20",
+              "gold": "15",
+              "pred": "4",
+              "snippet": "To solve this problem, we need to track the amount of water in the two different drinks before and after the spillage.  **Step 1: Analyze the initial amounts of water in each drink"
+            }
+          ],
+          "ifeval_failures": [
+            {
+              "check_id": "word_limit",
+              "snippet": "Photosynthesis is the process by which plants, algae, and some bacteria convert sunlight, water, and carbon dioxide into glucose and oxygen."
+            }
+          ]
+        },
+        "modified_param_pct": 0.30896910601871824,
+        "modified_param_count": 2324662,
+        "delta_rms_ratio": 0.10893912265436241,
+        "wall_sec": 75.4735533000021,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "rg_osc_v1_2_chat_kl",
+          "task": "gsm8k_strict",
+          "base_model_id": "Qwen/Qwen3.5-0.8B",
+          "modified_param_pct": 0.30896910601871824,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.12862426519754067,
+          "delta_gsm8k_acc": 0.0,
+          "delta_ifeval_pass_rate": -0.125,
+          "thresholds": {
+            "max_modified_param_pct": 0.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": 0.0
+          },
+          "violations": [
+            "delta_ifeval_pass_rate -12.50pp < +0.00pp"
+          ],
+          "certified_at_utc": "2026-12-08T23:50:36.686360+00:00"
+        }
+      }
+    }
+  },
+  "total_wall_sec": 1632.1336783999977
+}

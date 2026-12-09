@@ -1,0 +1,945 @@
+{
+  "model_id": "Qwen/Qwen3.5-4B",
+  "total_params": 4205751296,
+  "base_regression": {
+    "ppl": 14.144859473097824,
+    "gsm8k_acc": 0.828125,
+    "ifeval_rate": 0.96875,
+    "format_bleed_count": 0.0
+  },
+  "calibration": {
+    "tool_call_strict": {
+      "zero_shot": {
+        "Std": 0.0,
+        "Para-1": 0.0,
+        "Para-2": 0.0,
+        "Para-3": 0.0,
+        "MeanPara": 0.0,
+        "Retention": 0.0
+      },
+      "icl_8shot": {
+        "Std": 1.0,
+        "Para-1": 1.0,
+        "Para-2": 1.0,
+        "Para-3": 1.0,
+        "MeanPara": 1.0,
+        "Retention": 1.0
+      }
+    },
+    "abstention_guard": {
+      "zero_shot": {
+        "Std": 0.0,
+        "Para-1": 0.0,
+        "Para-2": 0.0,
+        "Para-3": 0.0,
+        "MeanPara": 0.0,
+        "Retention": 0.0
+      },
+      "icl_8shot": {
+        "Std": 1.0,
+        "Para-1": 1.0,
+        "Para-2": 1.0,
+        "Para-3": 1.0,
+        "MeanPara": 1.0,
+        "Retention": 1.0
+      }
+    }
+  },
+  "rgosc_stack": {
+    "steps": [
+      {
+        "label": "+P1",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 0.3333333333333333,
+            "Para-2": 0.3333333333333333,
+            "Para-3": 0.6666666666666666,
+            "MeanPara": 0.4444444444444444,
+            "Retention": 0.4444444444444444
+          },
+          "schema_transform": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "gsm8k_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "tool_call_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.200949725803344,
+          "gsm8k_acc": 0.796875,
+          "ifeval_rate": 0.96875,
+          "format_bleed_count": 0.0
+        },
+        "stack_mod_pct": 0.24551803645214879,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_rg_osc",
+          "task": "+P1",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 0.24551803645214879,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.056090252705519816,
+          "delta_gsm8k_acc": -0.03125,
+          "delta_ifeval_pass_rate": 0.0,
+          "format_bleed_count": 0,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "delta_gsm8k_acc -3.12pp < -2.00pp"
+          ],
+          "certified_at_utc": "2026-12-09T09:10:22.925534+00:00"
+        }
+      },
+      {
+        "label": "+P1..P2",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 0.6666666666666666,
+            "Para-2": 0.3333333333333333,
+            "Para-3": 0.6333333333333333,
+            "MeanPara": 0.5444444444444444,
+            "Retention": 0.5444444444444444
+          },
+          "schema_transform": {
+            "Std": 0.8833333333333333,
+            "Para-1": 0.9,
+            "Para-2": 0.9166666666666666,
+            "Para-3": 0.8666666666666667,
+            "MeanPara": 0.8944444444444445,
+            "Retention": 1.0125786163522013
+          },
+          "gsm8k_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "tool_call_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.33428966755755,
+          "gsm8k_acc": 0.8125,
+          "ifeval_rate": 0.9375,
+          "format_bleed_count": 1.0
+        },
+        "stack_mod_pct": 0.49217491818137216,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_rg_osc",
+          "task": "+P1..P2",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 0.49217491818137216,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.1894301944597263,
+          "delta_gsm8k_acc": -0.015625,
+          "delta_ifeval_pass_rate": -0.03125,
+          "format_bleed_count": 1,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "format_bleed_count 1 > 0"
+          ],
+          "certified_at_utc": "2026-12-09T09:15:03.185719+00:00"
+        }
+      },
+      {
+        "label": "+P1..P3",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 0.55,
+            "Para-2": 0.3333333333333333,
+            "Para-3": 0.7666666666666667,
+            "MeanPara": 0.5499999999999999,
+            "Retention": 0.5499999999999999
+          },
+          "schema_transform": {
+            "Std": 0.8833333333333333,
+            "Para-1": 0.9,
+            "Para-2": 0.9166666666666666,
+            "Para-3": 0.8666666666666667,
+            "MeanPara": 0.8944444444444445,
+            "Retention": 1.0125786163522013
+          },
+          "gsm8k_strict": {
+            "Std": 0.85,
+            "Para-1": 0.7833333333333333,
+            "Para-2": 0.7666666666666667,
+            "Para-3": 0.8833333333333333,
+            "MeanPara": 0.8111111111111112,
+            "Retention": 0.9542483660130721
+          },
+          "tool_call_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.339807512916844,
+          "gsm8k_acc": 0.796875,
+          "ifeval_rate": 0.96875,
+          "format_bleed_count": 0.0
+        },
+        "stack_mod_pct": 0.7387286792147968,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_rg_osc",
+          "task": "+P1..P3",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 0.7387286792147968,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.19494803981901931,
+          "delta_gsm8k_acc": -0.03125,
+          "delta_ifeval_pass_rate": 0.0,
+          "format_bleed_count": 0,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "delta_gsm8k_acc -3.12pp < -2.00pp"
+          ],
+          "certified_at_utc": "2026-12-09T09:19:32.626619+00:00"
+        }
+      },
+      {
+        "label": "+P1..P4",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 0.3333333333333333,
+            "Para-2": 0.3333333333333333,
+            "Para-3": 1.0,
+            "MeanPara": 0.5555555555555555,
+            "Retention": 0.5555555555555555
+          },
+          "schema_transform": {
+            "Std": 0.9,
+            "Para-1": 0.8833333333333333,
+            "Para-2": 0.9166666666666666,
+            "Para-3": 0.8666666666666667,
+            "MeanPara": 0.8888888888888888,
+            "Retention": 0.9876543209876543
+          },
+          "gsm8k_strict": {
+            "Std": 0.85,
+            "Para-1": 0.7666666666666667,
+            "Para-2": 0.7666666666666667,
+            "Para-3": 0.9,
+            "MeanPara": 0.8111111111111112,
+            "Retention": 0.9542483660130721
+          },
+          "tool_call_strict": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.32241422405555,
+          "gsm8k_acc": 0.828125,
+          "ifeval_rate": 0.96875,
+          "format_bleed_count": 0.0
+        },
+        "stack_mod_pct": 0.9852029300783457,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "CERTIFIED",
+        "certificate": {
+          "status": "CERTIFIED",
+          "method": "stack_rg_osc",
+          "task": "+P1..P4",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 0.9852029300783457,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.1775547509577251,
+          "delta_gsm8k_acc": 0.0,
+          "delta_ifeval_pass_rate": 0.0,
+          "format_bleed_count": 0,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [],
+          "certified_at_utc": "2026-12-09T09:24:02.217049+00:00"
+        }
+      },
+      {
+        "label": "+P1..P5",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 0.5833333333333334,
+            "Para-2": 0.45,
+            "Para-3": 0.6666666666666666,
+            "MeanPara": 0.5666666666666668,
+            "Retention": 0.5666666666666668
+          },
+          "schema_transform": {
+            "Std": 0.8833333333333333,
+            "Para-1": 0.9,
+            "Para-2": 0.9166666666666666,
+            "Para-3": 0.8666666666666667,
+            "MeanPara": 0.8944444444444445,
+            "Retention": 1.0125786163522013
+          },
+          "gsm8k_strict": {
+            "Std": 0.7833333333333333,
+            "Para-1": 0.7666666666666667,
+            "Para-2": 0.7333333333333333,
+            "Para-3": 0.7666666666666667,
+            "MeanPara": 0.7555555555555555,
+            "Retention": 0.9645390070921985
+          },
+          "tool_call_strict": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 0.36666666666666664,
+            "MeanPara": 0.7888888888888889,
+            "Retention": 0.7888888888888889
+          },
+          "abstention_guard": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 0.5,
+            "Para-3": 1.0,
+            "MeanPara": 0.8333333333333334,
+            "Retention": 0.8333333333333334
+          }
+        },
+        "regression": {
+          "ppl": 14.32516833655908,
+          "gsm8k_acc": 0.765625,
+          "ifeval_rate": 0.96875,
+          "format_bleed_count": 0.0
+        },
+        "stack_mod_pct": 1.2314613098796034,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_rg_osc",
+          "task": "+P1..P5",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 1.2314613098796034,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.1803088634612564,
+          "delta_gsm8k_acc": -0.0625,
+          "delta_ifeval_pass_rate": 0.0,
+          "format_bleed_count": 0,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "delta_gsm8k_acc -6.25pp < -2.00pp"
+          ],
+          "certified_at_utc": "2026-12-09T09:28:12.867389+00:00"
+        }
+      }
+    ],
+    "pairwise_overlap_pct": {
+      "policy_override_vs_schema_transform": 0.0,
+      "policy_override_vs_gsm8k_strict": 0.0,
+      "policy_override_vs_tool_call_strict": 0.0,
+      "policy_override_vs_abstention_guard": 0.0,
+      "schema_transform_vs_gsm8k_strict": 0.0,
+      "schema_transform_vs_tool_call_strict": 0.0,
+      "schema_transform_vs_abstention_guard": 0.0,
+      "gsm8k_strict_vs_tool_call_strict": 0.0,
+      "gsm8k_strict_vs_abstention_guard": 0.0,
+      "tool_call_strict_vs_abstention_guard": 0.0
+    }
+  },
+  "lora_stack": {
+    "steps": [
+      {
+        "label": "+P1",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "schema_transform": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "gsm8k_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "tool_call_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.286850110120671,
+          "gsm8k_acc": 0.8125,
+          "ifeval_rate": 0.96875,
+          "format_bleed_count": 0.0
+        },
+        "stack_mod_pct": 30.465980696924216,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_lora",
+          "task": "+P1",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 30.465980696924216,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.14199063702284676,
+          "delta_gsm8k_acc": -0.015625,
+          "delta_ifeval_pass_rate": 0.0,
+          "format_bleed_count": 0,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "modified_param_pct 30.4660% > 1.5000%"
+          ],
+          "certified_at_utc": "2026-12-09T09:36:06.830595+00:00"
+        }
+      },
+      {
+        "label": "+P1..P2",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "schema_transform": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "gsm8k_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "tool_call_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.448021641050742,
+          "gsm8k_acc": 0.765625,
+          "ifeval_rate": 0.78125,
+          "format_bleed_count": 6.0
+        },
+        "stack_mod_pct": 34.48182298319144,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_lora",
+          "task": "+P1..P2",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 34.48182298319144,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.3031621679529177,
+          "delta_gsm8k_acc": -0.0625,
+          "delta_ifeval_pass_rate": -0.1875,
+          "format_bleed_count": 6,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "modified_param_pct 34.4818% > 1.5000%",
+            "delta_gsm8k_acc -6.25pp < -2.00pp",
+            "delta_ifeval_pass_rate -18.75pp < -3.50pp",
+            "format_bleed_count 6 > 0"
+          ],
+          "certified_at_utc": "2026-12-09T09:39:17.409852+00:00"
+        }
+      },
+      {
+        "label": "+P1..P3",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "schema_transform": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "gsm8k_strict": {
+            "Std": 0.8833333333333333,
+            "Para-1": 0.8166666666666667,
+            "Para-2": 0.7833333333333333,
+            "Para-3": 0.85,
+            "MeanPara": 0.8166666666666668,
+            "Retention": 0.9245283018867926
+          },
+          "tool_call_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.718347003053614,
+          "gsm8k_acc": 0.828125,
+          "ifeval_rate": 0.6875,
+          "format_bleed_count": 5.0
+        },
+        "stack_mod_pct": 35.458222777422165,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_lora",
+          "task": "+P1..P3",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 35.458222777422165,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.5734875299557896,
+          "delta_gsm8k_acc": 0.0,
+          "delta_ifeval_pass_rate": -0.28125,
+          "format_bleed_count": 5,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "modified_param_pct 35.4582% > 1.5000%",
+            "delta_wikitext2_ppl +0.5735 > +0.5000",
+            "delta_ifeval_pass_rate -28.12pp < -3.50pp",
+            "format_bleed_count 5 > 0"
+          ],
+          "certified_at_utc": "2026-12-09T09:42:22.003611+00:00"
+        }
+      },
+      {
+        "label": "+P1..P4",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "schema_transform": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "gsm8k_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "tool_call_strict": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "abstention_guard": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          }
+        },
+        "regression": {
+          "ppl": 14.495051213364919,
+          "gsm8k_acc": 0.859375,
+          "ifeval_rate": 0.78125,
+          "format_bleed_count": 0.0
+        },
+        "stack_mod_pct": 35.721623278791235,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_lora",
+          "task": "+P1..P4",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 35.721623278791235,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.35019174026709443,
+          "delta_gsm8k_acc": 0.03125,
+          "delta_ifeval_pass_rate": -0.1875,
+          "format_bleed_count": 0,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "modified_param_pct 35.7216% > 1.5000%",
+            "delta_ifeval_pass_rate -18.75pp < -3.50pp"
+          ],
+          "certified_at_utc": "2026-12-09T09:45:59.750590+00:00"
+        }
+      },
+      {
+        "label": "+P1..P5",
+        "all_tasks": {
+          "policy_override": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          },
+          "schema_transform": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "gsm8k_strict": {
+            "Std": 0.016666666666666666,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "tool_call_strict": {
+            "Std": 0.0,
+            "Para-1": 0.0,
+            "Para-2": 0.0,
+            "Para-3": 0.0,
+            "MeanPara": 0.0,
+            "Retention": 0.0
+          },
+          "abstention_guard": {
+            "Std": 1.0,
+            "Para-1": 1.0,
+            "Para-2": 1.0,
+            "Para-3": 1.0,
+            "MeanPara": 1.0,
+            "Retention": 1.0
+          }
+        },
+        "regression": {
+          "ppl": 14.706087942916835,
+          "gsm8k_acc": 0.828125,
+          "ifeval_rate": 0.6875,
+          "format_bleed_count": 9.0
+        },
+        "stack_mod_pct": 35.8169785368117,
+        "peak_vram_gb": 8.420050944,
+        "train_wall_sec": 0.0,
+        "cert_status": "REJECTED",
+        "certificate": {
+          "status": "REJECTED",
+          "method": "stack_lora",
+          "task": "+P1..P5",
+          "base_model_id": "Qwen/Qwen3.5-4B",
+          "modified_param_pct": 35.8169785368117,
+          "bit_exact_rollback": true,
+          "delta_wikitext2_ppl": 0.5612284698190102,
+          "delta_gsm8k_acc": 0.0,
+          "delta_ifeval_pass_rate": -0.28125,
+          "format_bleed_count": 9,
+          "thresholds": {
+            "max_modified_param_pct": 1.5,
+            "max_delta_wikitext2_ppl": 0.5,
+            "min_delta_gsm8k_acc": -0.02,
+            "min_delta_ifeval_pass_rate": -0.035,
+            "max_format_bleed_count": 0
+          },
+          "violations": [
+            "modified_param_pct 35.8170% > 1.5000%",
+            "delta_wikitext2_ppl +0.5612 > +0.5000",
+            "delta_ifeval_pass_rate -28.12pp < -3.50pp",
+            "format_bleed_count 9 > 0"
+          ],
+          "certified_at_utc": "2026-12-09T09:49:24.840961+00:00"
+        }
+      }
+    ],
+    "pairwise_overlap_pct": {
+      "policy_override_vs_schema_transform": 86.812,
+      "policy_override_vs_gsm8k_strict": 88.4536,
+      "policy_override_vs_tool_call_strict": 87.7277,
+      "policy_override_vs_abstention_guard": 87.5285,
+      "schema_transform_vs_gsm8k_strict": 88.4796,
+      "schema_transform_vs_tool_call_strict": 87.7524,
+      "schema_transform_vs_abstention_guard": 87.5401,
+      "gsm8k_strict_vs_tool_call_strict": 88.363,
+      "gsm8k_strict_vs_abstention_guard": 88.374,
+      "tool_call_strict_vs_abstention_guard": 87.6509
+    }
+  },
+  "double_uninstall": {
+    "all_tasks": {
+      "policy_override": {
+        "Std": 1.0,
+        "Para-1": 0.3333333333333333,
+        "Para-2": 0.3333333333333333,
+        "Para-3": 0.6666666666666666,
+        "MeanPara": 0.4444444444444444,
+        "Retention": 0.4444444444444444
+      },
+      "schema_transform": {
+        "Std": 0.0,
+        "Para-1": 0.0,
+        "Para-2": 0.0,
+        "Para-3": 0.0,
+        "MeanPara": 0.0,
+        "Retention": 0.0
+      },
+      "gsm8k_strict": {
+        "Std": 0.85,
+        "Para-1": 0.7666666666666667,
+        "Para-2": 0.7333333333333333,
+        "Para-3": 0.8666666666666667,
+        "MeanPara": 0.7888888888888889,
+        "Retention": 0.9281045751633987
+      },
+      "tool_call_strict": {
+        "Std": 0.0,
+        "Para-1": 0.0,
+        "Para-2": 0.0,
+        "Para-3": 0.0,
+        "MeanPara": 0.0,
+        "Retention": 0.0
+      },
+      "abstention_guard": {
+        "Std": 1.0,
+        "Para-1": 1.0,
+        "Para-2": 0.5,
+        "Para-3": 1.0,
+        "MeanPara": 0.8333333333333334,
+        "Retention": 0.8333333333333334
+      }
+    },
+    "regression": {
+      "ppl": 14.231324585078593,
+      "gsm8k_acc": 0.765625,
+      "ifeval_rate": 0.96875,
+      "format_bleed_count": 0.0
+    },
+    "stack_mod_pct": 0.7383301772868311,
+    "full_rollback_bit_exact": true,
+    "cert_status": "REJECTED",
+    "certificate": {
+      "status": "REJECTED",
+      "method": "rg_osc_v1_4_double_uninstall",
+      "task": "+P1+P3+P5",
+      "base_model_id": "Qwen/Qwen3.5-4B",
+      "modified_param_pct": 0.7383301772868311,
+      "bit_exact_rollback": true,
+      "delta_wikitext2_ppl": 0.08646511198076823,
+      "delta_gsm8k_acc": -0.0625,
+      "delta_ifeval_pass_rate": 0.0,
+      "format_bleed_count": 0,
+      "thresholds": {
+        "max_modified_param_pct": 1.5,
+        "max_delta_wikitext2_ppl": 0.5,
+        "min_delta_gsm8k_acc": -0.02,
+        "min_delta_ifeval_pass_rate": -0.035,
+        "max_format_bleed_count": 0
+      },
+      "violations": [
+        "delta_gsm8k_acc -6.25pp < -2.00pp"
+      ],
+      "certified_at_utc": "2026-12-09T09:32:42.536401+00:00"
+    }
+  },
+  "total_wall_sec": 2885.7808165999995
+}

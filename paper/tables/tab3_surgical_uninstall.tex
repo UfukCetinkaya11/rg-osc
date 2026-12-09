@@ -1,0 +1,19 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Double mid-stack surgical uninstallation ($+\text{P1..P5} \rightarrow$ remove P2 \& P4 $\rightarrow +\text{P1}+\text{P3}+\text{P5}$). RG-OSC zeros uninstalled skills ($0.0\%$) with $0$ bleeds and bit-exact SHA-256 rollback, whereas dense LoRA degrades P1 ($88.3\%$), leaks $5$ format bleeds, and fails bit-exact rollback.}
+\label{tab:surgical_uninstall}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrc}
+\toprule
+Model \& Method & P1 & P2 & P3 & P4 & P5 & $\Delta$PPL & $\Delta$GSM & $\Delta$IFEval & Bleed / \%Mod & Rollback \\
+\midrule
+Qwen3.5-4B: RG-OSC (+Chat-KL) & 100.0/44.4 & 0.0/0.0 & 85.0/78.9 & 0.0/0.0 & 100.0/83.3 & +0.086 & -6.2pp & +0.0pp & 0 / 0.74\% & \textbf{True} \\
+Qwen3.5-4B: RG-OSC (Pure, 0-KL) & 100.0/44.4 & 0.0/0.0 & 86.7/78.9 & 0.0/0.0 & 100.0/83.3 & +0.076 & -7.8pp & +0.0pp & 0 / 0.74\% & \textbf{True} \\
+Qwen3.5-4B: LoRA (+Full-Replay) & 88.3/100.0 & 0.0/0.0 & 90.0/88.3 & 0.0/0.0 & 100.0/100.0 & +0.410 & +4.7pp & -21.9pp & 5 / 35.46\% & \textbf{False} \\
+Phi-4-mini: RG-OSC (+Chat-KL) & 100.0/55.6 & 0.0/0.0 & 93.3/86.7 & 0.0/0.0 & 90.0/60.0 & +0.363 & -1.6pp & +0.0pp & 0 / 0.87\% & \textbf{True} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

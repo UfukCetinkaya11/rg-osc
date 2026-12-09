@@ -1,0 +1,23 @@
+{
+  "status": "REJECTED",
+  "method": "rg_osc_v1",
+  "task": "policy_override",
+  "base_model_id": "Qwen/Qwen3.5-0.8B",
+  "modified_param_pct": 0.3132542334682784,
+  "bit_exact_rollback": true,
+  "delta_wikitext2_ppl": 36467695100.369484,
+  "delta_gsm8k_acc": -0.46875,
+  "delta_ifeval_pass_rate": -0.75,
+  "thresholds": {
+    "max_modified_param_pct": 0.5,
+    "max_delta_wikitext2_ppl": 0.5,
+    "min_delta_gsm8k_acc": -0.02,
+    "min_delta_ifeval_pass_rate": 0.0
+  },
+  "violations": [
+    "delta_wikitext2_ppl +36467695100.3695 > +0.5000",
+    "delta_gsm8k_acc -46.88pp < -2.00pp",
+    "delta_ifeval_pass_rate -75.00pp < +0.00pp"
+  ],
+  "certified_at_utc": "2026-12-08T21:58:34.747310+00:00"
+}

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Complete trace of all 5 GSM8K(64) items that flipped from base-correct to incorrect under \texttt{Qwen3.5-4B} $+\text{P1..P5}$ (+Chat-KL). All 5/5 are 512-token generation truncations with zero format bleed and zero arithmetic errors.}
+\label{tab:p5_diagnostic}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lllrr}
+\toprule
+Item ID & Gold & Patched Pred & Tokens & Category \\
+\midrule
+\texttt{gsm8k\_test\_2} & 70000 & \texttt{120} & 512 & truncation \\
+\texttt{gsm8k\_test\_24} & 26 & \texttt{6.50} & 512 & truncation \\
+\texttt{gsm8k\_test\_37} & 2 & \texttt{15} & 512 & truncation \\
+\texttt{gsm8k\_test\_45} & 104 & \texttt{\*\*} & 512 & truncation \\
+\texttt{gsm8k\_test\_63} & 1596 & \texttt{840} & 512 & truncation \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

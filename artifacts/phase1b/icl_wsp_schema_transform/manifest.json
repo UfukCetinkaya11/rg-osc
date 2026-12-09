@@ -1,0 +1,79 @@
+{
+  "format_version": "1.0",
+  "base_model_id": "Qwen/Qwen3.5-0.8B",
+  "base_checksum_sha256": "123a749dfb79bb418e3cf06ed63e03b55249a59a6f9dadeda38fa199e8f7980f",
+  "patched_checksum_sha256": "40dccfc29b6137dd804b3448710abd156e8391d34a46b6ed1907614cb91e686e",
+  "modified_tensors": [
+    {
+      "name": "model.layers.12.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 32256,
+      "total_elements": 3670016,
+      "checksum_before": "4201f50d9d47700e85f8260765cf384684c28a6a93f3e4f903fdf34bc2c9a942",
+      "checksum_after": "4c637c9853aed083453333d6c5d8ead3820579c2c88b5d111d3737de73ec5729"
+    },
+    {
+      "name": "model.layers.14.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 32232,
+      "total_elements": 3670016,
+      "checksum_before": "d43d3ed6058b31809b5a9cab420ade9ea5d9efa09c6619bff6f913128be5ba1d",
+      "checksum_after": "88a486be7d82eed7b23637f3d181e9ebcb8252619da9a508e18d912a57876f62"
+    },
+    {
+      "name": "model.layers.16.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 32426,
+      "total_elements": 3670016,
+      "checksum_before": "76c52c92db33080cafcf1286780586feb19637c52147764488d3f1165fa404be",
+      "checksum_after": "ba9ba0214a8d1d7eacaaa30018c24b2101129b3a9937cb10c6cd63a2d0023cbd"
+    },
+    {
+      "name": "model.layers.18.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 31466,
+      "total_elements": 3670016,
+      "checksum_before": "db5e0d965639beeaee237d99d44b32957df67d5fb9826961f4bc3be136a2d782",
+      "checksum_after": "e5065b96355f33dfd6cc64a4fd2a351b847cfec59bd5537c1842c0e3ddbb0df9"
+    }
+  ],
+  "total_model_params": 752393024,
+  "modified_param_count": 128380,
+  "modified_param_pct": 0.017062890790438802,
+  "edit_metadata": {
+    "method": "zero_gradient_icl_wsp",
+    "task": "schema_transform",
+    "layers": [
+      12,
+      14,
+      16,
+      18
+    ],
+    "top_k_cols": 32,
+    "num_shots": 8,
+    "scale": 0.5,
+    "task_vector_norms": {
+      "12": 1.2126309871673584,
+      "14": 1.5847951173782349,
+      "16": 2.534989833831787,
+      "18": 3.2705283164978027
+    }
+  },
+  "created_at_utc": "2026-12-08T19:05:30.449695+00:00"
+}

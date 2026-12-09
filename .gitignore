@@ -1,0 +1,37 @@
+# Environment & secrets
+.env
+.env.*
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Data, models, and large binary weights (hosted on Hugging Face Hub)
+data/cache/
+models/
+artifacts/runs/
+dist_hf_patches/
+*.safetensors
+*.bin
+*.pt
+artifacts/phase*/stack_*/
+artifacts/phase*/patches*/
+artifacts/phase*/cross_arch/stack_*/
+artifacts/phase*/preservation_cache.json
+artifacts/phase*/cross_arch/preservation_cache.json
+
+# LaTeX build artifacts & Overleaf bundle
+paper/overleaf_bundle.zip
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.fls
+*.fdb_latexmk

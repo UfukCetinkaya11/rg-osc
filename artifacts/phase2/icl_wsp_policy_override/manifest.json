@@ -1,0 +1,79 @@
+{
+  "format_version": "1.0",
+  "base_model_id": "Qwen/Qwen3.5-0.8B",
+  "base_checksum_sha256": "123a749dfb79bb418e3cf06ed63e03b55249a59a6f9dadeda38fa199e8f7980f",
+  "patched_checksum_sha256": "ace3a03444c5b039de450cd895b1501f3578349bbfb41db07bf02662cb77aea7",
+  "modified_tensors": [
+    {
+      "name": "model.layers.12.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 32257,
+      "total_elements": 3670016,
+      "checksum_before": "4201f50d9d47700e85f8260765cf384684c28a6a93f3e4f903fdf34bc2c9a942",
+      "checksum_after": "9b22701491a1ddae3bf95152880822e73249a0710794644e3c015e1e3a7e6b1f"
+    },
+    {
+      "name": "model.layers.14.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 32233,
+      "total_elements": 3670016,
+      "checksum_before": "d43d3ed6058b31809b5a9cab420ade9ea5d9efa09c6619bff6f913128be5ba1d",
+      "checksum_after": "e68947f35de8d4693a7d4cf8054268ff9495d9fa170360cf4e86d21673d6dd33"
+    },
+    {
+      "name": "model.layers.16.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 32366,
+      "total_elements": 3670016,
+      "checksum_before": "76c52c92db33080cafcf1286780586feb19637c52147764488d3f1165fa404be",
+      "checksum_after": "9134366e8725972013b63aef5c1e448e8efe8aace0af7e5c640990512628870f"
+    },
+    {
+      "name": "model.layers.18.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 31610,
+      "total_elements": 3670016,
+      "checksum_before": "db5e0d965639beeaee237d99d44b32957df67d5fb9826961f4bc3be136a2d782",
+      "checksum_after": "4d0e2cb05e0ca1beb2b8214ccdedc36cd0ac1fa081e05383432d814a15093a8d"
+    }
+  ],
+  "total_model_params": 752393024,
+  "modified_param_count": 128466,
+  "modified_param_pct": 0.0170743209867932,
+  "edit_metadata": {
+    "method": "zero_gradient_icl_wsp",
+    "task": "policy_override",
+    "layers": [
+      12,
+      14,
+      16,
+      18
+    ],
+    "top_k_cols": 32,
+    "num_shots": 8,
+    "scale": 0.5,
+    "task_vector_norms": {
+      "12": 1.175838828086853,
+      "14": 1.6771306991577148,
+      "16": 2.8251750469207764,
+      "18": 3.7414042949676514
+    }
+  },
+  "created_at_utc": "2026-12-08T21:53:15.780214+00:00"
+}

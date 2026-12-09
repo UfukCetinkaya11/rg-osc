@@ -1,0 +1,23 @@
+{
+  "status": "REJECTED",
+  "method": "lora_chat_kl",
+  "task": "schema_transform",
+  "base_model_id": "Qwen/Qwen3.5-0.8B",
+  "modified_param_pct": 21.19870199647146,
+  "bit_exact_rollback": true,
+  "delta_wikitext2_ppl": 0.27299666932986355,
+  "delta_gsm8k_acc": -0.09375,
+  "delta_ifeval_pass_rate": -0.375,
+  "thresholds": {
+    "max_modified_param_pct": 0.5,
+    "max_delta_wikitext2_ppl": 0.5,
+    "min_delta_gsm8k_acc": -0.02,
+    "min_delta_ifeval_pass_rate": 0.0
+  },
+  "violations": [
+    "modified_param_pct 21.1987% > 0.5000%",
+    "delta_gsm8k_acc -9.38pp < -2.00pp",
+    "delta_ifeval_pass_rate -37.50pp < +0.00pp"
+  ],
+  "certified_at_utc": "2026-12-08T23:28:20.199896+00:00"
+}

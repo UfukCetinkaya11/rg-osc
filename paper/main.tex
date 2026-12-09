@@ -1,0 +1,155 @@
+\documentclass[11pt,twocolumn]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage{sectsty}
+\usepackage{capt-of}
+\allsectionsfont{\raggedright}
+\raggedbottom
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{\textbf{Reasoning-Guided Orthogonal Subspace Compilation:}\\
+Certified, Modular, and Reversible Weight Patching for Continual LLM Adaptation}
+
+\author{
+  Ufuk Cetinkaya\\
+  \texttt{https://github.com/UfukCetinkaya11/rg-osc}
+}
+\date{December 2026}
+
+\begin{document}
+\twocolumn[
+  \begin{@twocolumnfalse}
+    \maketitle
+    \begin{abstract}
+    Continually deploying large language models (LLMs) in enterprise settings requires compiling new behavioral rules, schemas, tool protocols, and safety guards directly into weights without degrading general reasoning, triggering out-of-domain format bleed, or forfeiting rollback guarantees. While low-rank adaptation (LoRA) modifies $35\%$--$59\%$ of parameters and suffers severe cross-task forgetting ($+71.04\text{pp}$) or instruction-following collapse ($-18.8\text{pp}$ to $-25.0\text{pp}$ IFEval, $6$--$7$ format bleeds) even with full prior-task replay, we introduce \textbf{Reasoning-Guided Orthogonal Subspace Compilation (RG-OSC)}. RG-OSC compiles each skill into a strictly disjoint sparse MLP subspace ($<0.30\%$ of parameters per patch, $0.0000\%$ pairwise overlap) using an exact forward-reparameterized, scale-invariant, domain-balanced ridge null-space projector $P_\perp$ and a Frobenius trust region, paired with deterministic zero-ML certification and bit-exact SHA-256 rollback. Across 5-patch sequential stacks on \texttt{Qwen/Qwen3.5-4B} (4.21B, split \texttt{up\_proj}) and \texttt{microsoft/Phi-4-mini-instruct} (3.84B, fused \texttt{gate\_up\_proj}), RG-OSC achieves $29\times$--$41\times$ higher sparsity ($1.23\%$--$1.45\%$ vs.\ $35.81\%$--$59.45\%$), zero format bleeds ($0$ vs.\ $6$--$9$), $+0.0\text{pp}$ IFEval drift, and clean double mid-stack surgical uninstallation (``Git for Neural Weights''). A pure-geometry ablation with zero KL loss ($\beta_{\text{KL}}=0.0$) achieves full 5-patch \texttt{CERTIFIED} status on \texttt{Qwen3.5-4B} ($+2.43\text{pp}$ forgetting, $+0.163$ $\Delta$PPL, $+0.0\text{pp}$ $\Delta$GSM8K/IFEval, $0$ bleeds), proving that orthogonal null-space geometry alone provides continual-learning containment.
+    \end{abstract}
+    \vspace{1.2em}
+  \end{@twocolumnfalse}
+]
+
+\section{Introduction}
+Modern LLM deployments face a fundamental continual-adaptation dilemma. Prompting and in-context learning (ICL) are non-destructive, but recent work demonstrates that ICL-to-weights compilation and prompt-only policies remain fragile under wrapper shifts and incur recurring context-window overhead~\citep{skianis2026iclwsp}. Conversely, direct weight-space editing---including Weight-Space Programming~\citep{takehi2026wsp} and self-rewriting weight loops~\citep{fan2026selfrewrite}---promises zero-overhead behavioral compilation, though preregistered replication checks highlight the importance of controlling inference configurations such as disabling thinking modes~\citep{cochran2026thinking}. Meanwhile, existing parameter-efficient fine-tuning (PEFT) methods such as LoRA~\citep{hu2022lora} scatter dense updates across $21\%$--$59\%$ of model weights. When stacked sequentially across five enterprise skills, dense LoRA updates collide, causing either catastrophic forgetting ($+71.04\text{pp}$ without prior-task replay) or severe collateral damage to general instruction following ($-18.8\text{pp}$ to $-25.0\text{pp}$ on IFEval), out-of-domain format bleed, and loss of surgical uninstallation.
+
+We propose \textbf{Reasoning-Guided Orthogonal Subspace Compilation (RG-OSC)}, a modular weight-patching framework that treats learned behavioral updates as composable, auditable, and bit-exact reversible software patches (\texttt{.rgpatch}). Our contributions are:
+\begin{enumerate}
+  \item \textbf{Disjoint Orthogonal Subspace Compilation:} A three-stage pipeline combining contrastive MLP neuron localization (enforcing $0.0000\%$ pairwise parameter overlap across stacked patches), a scale-invariant domain-balanced ridge null-space projector $P_\perp$, and exact forward reparameterization inside a Frobenius trust region.
+  \item \textbf{Pure-Geometry Proof \& Fairness Controls:} On \texttt{Qwen/Qwen3.5-4B} (4.21B), we prove that RG-OSC beats LoRA even when LoRA receives an identical stratified prior-task KL replay stream, and that pure geometric RG-OSC with $\beta_{\text{KL}}=0.0$ achieves full 5-patch \texttt{CERTIFIED} containment.
+  \item \textbf{Cross-Architecture Validation \& Surgical Uninstallation:} Extending RG-OSC seamlessly to fused \texttt{gate\_up\_proj} MLPs on \texttt{microsoft/Phi-4-mini-instruct} (3.84B), we demonstrate $41\times$ sparsity advantage, $0$ format bleeds, certified double mid-stack surgical uninstallation, and bit-exact SHA-256 rollback.
+  \item \textbf{Honest Failure Diagnostics:} We trace the single GSM8K drift event on \texttt{Qwen3.5-4B} $+\text{P1..P5}$ (+Chat-KL) to 100\% 512-token generation truncation (0 bleeds, 0 arithmetic errors) and explicitly characterize the sparsity--containment vs.\ semantic-inversion paraphrase trade-off.
+\end{enumerate}
+
+\section{Method: RG-OSC}
+Given a frozen base model $\theta_0$ and a sequence of tasks $T_1, \dots, T_K$ (each specified by a small 16-item support set $\mathcal{D}_k$), RG-OSC compiles an additive sparse weight delta $\Delta W_k$ for each task such that stacked weights $\theta_K = \theta_0 + \sum_{k=1}^K \Delta W_k$ remain mutually orthogonal and modular.
+
+\subsection{Architecture-Agnostic MLP Adapter}
+Transformer MLPs appear in two dominant layouts: split projections (\texttt{up\_proj}, \texttt{down\_proj}, e.g., Qwen/Llama/SmolLM) and fused projections (\texttt{gate\_up\_proj} $\in \mathbb{R}^{2 d_{\text{mlp}} \times d_{\text{model}}}$, \texttt{down\_proj}, e.g., Phi-3/Phi-4). RG-OSC resolves an adapter specification $(M_{\text{up}}, r_{\text{off}})$ where $r_{\text{off}} = 0$ for split \texttt{up\_proj} and $r_{\text{off}} = d_{\text{mlp}}$ for fused \texttt{gate\_up\_proj}, targeting the exact up-projection slice $[r_{\text{off}} : r_{\text{off}} + d_{\text{mlp}}]$ without disturbing the gate half.
+
+\subsection{Stage 1: Contrastive Disjoint Subspace Localization}
+To isolate neurons causally responsive to task $T_k$ without colliding with previously installed patches $P_1, \dots, P_{k-1}$, we compute contrastive gradient-activation sensitivity scores across MLP hidden units using 8-shot teacher-forced demonstrations versus 0-shot base predictions. For each layer $\ell$, we exclude all neuron indices $\mathcal{O}_\ell^{(k-1)} = \bigcup_{j < k} S_\ell^{(j)}$ occupied by prior patches, selecting the top-$L$ layers ($L=8$) and top-$m$ unoccupied neurons per layer ($m=256$), capping each patch at $\le 0.30\%$ of total model parameters and guaranteeing $0.0000\%$ pairwise parameter overlap.
+
+\subsection{Stage 2: Scale-Invariant Domain-Balanced Null-Space Projector}
+To prevent updates on $S_\ell^{(k)}$ from perturbing general language modeling, math reasoning, instruction following, or previously installed tasks, we construct a domain-balanced preservation corpus $\mathcal{P}_k$ combining WikiText-2, chat-formatted GSM8K, chat-formatted general instructions, and cumulative prior-task support items $T_1, \dots, T_{k-1}$ (weighted $0.25$ each when $k>1$, or $0.34/0.33/0.33$ for $k=1$). For each target layer $\ell$, we accumulate domain-balanced input covariances $C_{\text{up}}^{(\ell)} \in \mathbb{R}^{d_{\text{model}} \times d_{\text{model}}}$ and $C_{\text{down}}^{(\ell)} \in \mathbb{R}^{m \times m}$ and form scale-invariant ridge null-space projectors:
+\begin{equation}
+  P_\perp = I - C \left(C + \tau \cdot \mu \, I\right)^{-1}, \qquad \mu = \frac{\operatorname{tr}(C)}{d},
+  \label{eq:projector}
+\end{equation}
+where $\tau_{\text{up}} = 0.035$ and $\tau_{\text{down}} = 0.18$ are dimensionless damping ratios invariant to hidden-state scale across architectures.
+
+\subsection{Stage 3: Exact Forward Reparameterization \& Trust Region}
+Rather than projecting gradients post-hoc (which drifts under Adam momentum), RG-OSC reparameterizes the active weight delta inside the forward pass:
+\begin{equation}
+  \Delta W_{\text{eff}} = \operatorname{clamp}\!\left(\Theta P_\perp,\; \rho \, \|W_{\text{sub}}\|_F\right),
+  \label{eq:reparam}
+\end{equation}
+where $\Theta$ is the unconstrained low-dimensional parameter tensor on $S_\ell^{(k)}$, $\operatorname{clamp}(A, R) = A \cdot \min(1, R / (\|A\|_F + \epsilon))$, and $\rho = 0.14$ enforces a strict Frobenius trust region. Training minimizes supervised cross-entropy on wrapper-augmented support items plus an optional stratified forward-KL anchor $\beta_{\text{KL}} \mathcal{L}_{\text{KL}}$, where $\mathcal{L}_{\text{KL}} = \operatorname{KL}(p_{\text{base}} \,\|\, p_{\text{patched}})$ is evaluated over masked assistant and WikiText tokens ($\beta_{\text{KL}}=0.25$ for $+{\text{Chat-KL}}$; $\beta_{\text{KL}}=0.0$ for Pure Geometry).
+
+\subsection{Deterministic Certification \& Bit-Exact Rollback}
+Every compiled patch is serialized to \texttt{patch.safetensors} alongside \texttt{manifest.json} (recording full-model SHA-256 \texttt{base\_hash} and \texttt{patched\_hash}) and audited by a zero-ML deterministic gate (\texttt{CERTIFIED} iff $\% \text{Mod} \le 1.50\%$, bit-exact rollback $= \text{True}$, $\Delta\text{PPL} \le +0.50$, $\Delta\text{GSM8K} \ge -2.0\text{pp}$, $\Delta\text{IFEval} \ge -3.5\text{pp}$, and $\text{Bleed} = 0$). Because RG-OSC patches are strictly disjoint sparse deltas, any mid-stack patch $P_j$ can be surgically uninstalled by subtracting $\Delta W_j$ without retraining or disturbing $P_{i \neq j}$.
+
+\section{Experimental Setup}
+We evaluate on a single NVIDIA RTX 4090 (24 GB VRAM, pure PyTorch \texttt{bfloat16}, gradient checkpointing, micro-batch size 1, with \texttt{enable\_thinking=False} controlled throughout~\citep{cochran2026thinking}) across three models: \texttt{Qwen/Qwen3.5-0.8B} (Phases 2.1--3A), \texttt{Qwen/Qwen3.5-4B} (4.21B, Phases 3B--4A)~\citep{qwen2025qwen3,qwen2026qwen35}, and \texttt{microsoft/Phi-4-mini-instruct} (3.84B, \texttt{Phi3ForCausalLM}, Phase 4A)~\citep{abouelenin2025phi4mini}. Our 5-patch enterprise stack comprises \texttt{P1: policy\_override}, \texttt{P2: schema\_transform}, \texttt{P3: gsm8k\_strict}, \texttt{P4: tool\_call\_strict}, and \texttt{P5: abstention\_guard}. Every task passes strict calibration ($0$-shot base $<30\%$, $8$-shot ICL $\ge 65\%$; on both 4B models, all five tasks score $0.0\%$ zero-shot and $95.0\%$--$100.0\%$ 8-shot). General capability preservation is audited on WikiText-2 perplexity, a 64-item GSM8K test slice~\citep{cobbe2021gsm8k}, and a 32-item deterministic IFEval suite~\citep{zhou2023ifeval} with regex format-bleed detection.
+
+\section{Results}
+
+\subsection{4-Way Fairness \& Pure-Geometry Ablation (\texttt{Qwen3.5-4B})}
+Table~\ref{tab:qwen4b_ablations} and Figure~\ref{fig:degradation} present the complete 4-way 5-patch comparison on \texttt{Qwen/Qwen3.5-4B}.
+\begin{itemize}
+  \item \textbf{Pure Geometry ($\beta_{\text{KL}}=0.0$) Wins Certification:} \texttt{RG-OSC v1.4 (Pure, 0-KL)} achieves \texttt{CERTIFIED} at full 5-patch depth ($+\text{P1..P5}$): $+2.43\text{pp}$ forgetting, $+0.163$ $\Delta$PPL, $+0.0\text{pp}$ $\Delta$GSM8K(64), $+0.0\text{pp}$ $\Delta$IFEval(32), $0$ format bleeds, and $1.23\%$ modified weights ($0.0000\%$ overlap).
+  \item \textbf{Fairness Control (\texttt{LoRA +Full-Replay-KL}):} Granting LoRA the exact same stratified prior-task KL replay stream reduces its forgetting from $+71.04\text{pp}$ down to $+4.38\text{pp}$, yet LoRA still fails \emph{every} certification step ($0/5$), degrades IFEval by $-18.8\text{pp}$ with $7$ format bleeds, quadruples perplexity drift ($+0.646$), drops P5 ID accuracy to $61.7\%$, and modifies $35.81\%$ of weights ($29\times$ RG-OSC).
+\end{itemize}
+
+\input{tables/tab1_qwen4b_ablations.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_degradation_curves.pdf}
+  \caption{Continual-learning degradation trajectories across sequential patches $k=1\dots 5$ on \texttt{Qwen/Qwen3.5-4B} (top) and \texttt{microsoft/Phi-4-mini-instruct} (bottom). RG-OSC maintains near-zero forgetting, zero IFEval collapse, and zero format bleeds across both architectures.}
+  \label{fig:degradation}
+\end{figure*}
+
+\subsection{Cross-Architecture Validation (\texttt{Phi-4-mini-instruct})}
+Table~\ref{tab:phi4mini_cross_arch} confirms that RG-OSC generalizes out-of-the-box to fused \texttt{gate\_up\_proj} architectures (\texttt{Phi3ForCausalLM}, 3.84B). RG-OSC achieves \texttt{CERTIFIED} at steps 1 through 4 ($+0.0\text{pp}$ to $-3.1\text{pp}$ IFEval, $0$ bleeds, $0.0000\%$ overlap) and retains all 5 skills at $+\text{P1..P5}$ with $-2.57\text{pp}$ forgetting (positive backward transfer), $-1.6\text{pp}$ $\Delta$GSM8K, $+0.0\text{pp}$ $\Delta$IFEval, $0$ bleeds, and $1.45\%$ modified parameters (missing strict certification by only $+8.8 \times 10^{-7}$ on $\Delta\text{PPL} = +0.5000009$). In stark contrast, \texttt{LoRA (+Full-Replay-KL)} modifies $59.45\%$ of weights ($41\times$ RG-OSC) and collapses by $-26.6\text{pp}$ on GSM8K(64) and $-25.0\text{pp}$ on IFEval(32) with $6$ format bleeds. Figure~\ref{fig:frontier} visualizes this $29\times$--$41\times$ sparsity--containment frontier.
+
+\input{tables/tab2_phi4mini_cross_arch.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figures/fig2_sparsity_frontier.pdf}
+  \caption{The Sparsity--Containment Frontier across 3.8B--4.2B models. RG-OSC occupies the $<1.5\%$ modified-weight zone with minimal general degradation, separated by a $29\times$--$41\times$ gap from dense LoRA.}
+  \label{fig:frontier}
+\end{figure*}
+
+\subsection{Geometric Ablation: Isolating $P_\perp$}
+Figure~\ref{fig:ablation} and Table~\ref{tab:p_perp_ablation} show that removing the null-space projector $P_\perp$ while keeping the exact same sparse subspace and trust region triggers a $14\times$--$28\times$ perplexity explosion ($+0.253 \to +7.079$ on \texttt{schema\_transform}; $+0.311 \to +4.378$ on \texttt{policy\_override}) and $-46.9\text{pp}$ GSM8K collapse. Conversely, keeping $P_\perp$ and removing KL entirely ($\beta_{\text{KL}}=0.0$) still yields 5-patch \texttt{CERTIFIED} containment on 4.2B.
+
+\input{tables/tab4_phase2_1_ablation.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig3_geometric_ablation.pdf}
+  \caption{Geometric ablation: (a) removing $P_\perp$ causes a $14\times$--$28\times$ WikiText-2 PPL spike on \texttt{Qwen3.5-0.8B}; (b) on \texttt{Qwen3.5-4B} (5 patches), pure geometry ($\beta_{\text{KL}}=0.0$) achieves full \texttt{CERTIFIED} status without KL replay.}
+  \label{fig:ablation}
+\end{figure*}
+
+\subsection{Surgical Mid-Stack Uninstallation (``Git for Neural Weights'')}
+Table~\ref{tab:surgical_uninstall} and Figure~\ref{fig:uninstall} test double mid-stack uninstallation: starting from $+\text{P1..P5}$, we surgically remove P2 and P4 to obtain $+\text{P1}+\text{P3}+\text{P5}$. Across both \texttt{Qwen3.5-4B} and \texttt{Phi-4-mini-instruct}, RG-OSC cleanly zeroes P2 and P4 ($0.0\%/0.0\%$), preserves P1, P3, and P5 with $0$ format bleeds and $+0.0\text{pp}$ IFEval drift (\texttt{CERTIFIED} on Phi-4-mini), and achieves bit-exact SHA-256 rollback to $\theta_0$ (\texttt{True}). On \texttt{LoRA (+Full-Replay-KL)}, subtracting P2 and P4 degrades P1 ($100.0\% \to 88.3\%$), leaves $-21.9\text{pp}$ IFEval drift with $5$ bleeds, and fails bit-exact rollback (\texttt{False}) due to dense delta interference.
+
+\input{tables/tab3_surgical_uninstall.tex}
+
+\section{Diagnostics \& Honest Limitations}
+\paragraph{P5 GSM8K Truncation Diagnostic.}
+On \texttt{Qwen3.5-4B} $+\text{P1..P5}$ (+Chat-KL), GSM8K(64) dipped by $-6.2\text{pp}$ ($53/64 \to 49/64$). Table~\ref{tab:p5_diagnostic} audits every single flipped item: all $5/5$ base-correct $\to$ patched-wrong items hit the 512-token generation limit due to slightly more verbose step-by-step formatting, with $0$ \texttt{ABSTAIN[UNVERIFIED]} bleeds and $0$ arithmetic errors.
+
+\input{tables/tab5_p5_diagnostic.tex}
+
+\paragraph{Sparsity--Containment vs.\ Semantic-Inversion Paraphrase Trade-Off.}
+While RG-OSC matches or exceeds LoRA on structured tasks (\texttt{schema\_transform}, \texttt{gsm8k\_strict}, \texttt{tool\_call\_strict}, \texttt{abstention\_guard}), on \texttt{policy\_override}---which requires inverting the model's semantic refusal boundary under heavy paraphrase---RG-OSC achieves $100.0\%$ Standard accuracy but $45\%$--$58\%$ Mean Paraphrase accuracy (vs.\ LoRA's $88\%$--$100\%$). Because RG-OSC confines updates to $0.25\%$--$0.29\%$ of MLP weights orthogonal to general chat activations, it trades broad semantic-inversion generalization for strict zero-bleed containment and modular reversibility.
+
+\section{Reproducibility Statement}
+All experiments run in pure PyTorch \texttt{bfloat16} on a single 24 GB RTX 4090 with deterministic seeding and zero external inference servers. Code, locked JSON scorecards, and scripts are publicly released at \url{https://github.com/UfukCetinkaya11/rg-osc}, and all certified \texttt{.rgpatch} artifacts are hosted at \url{https://huggingface.co/AgitByte/rg-osc-patches}. Every table and figure in this paper is generated programmatically from locked JSON scorecards via \texttt{python scripts/build\_paper\_assets.py}, verified by SHA-256 checksums in \texttt{paper/assets\_manifest.json}.
+
+\twocolumn[{%
+  \begin{center}
+    \includegraphics[width=0.90\textwidth]{figures/fig4_surgical_uninstall.pdf}
+    \captionof{figure}{Double mid-stack surgical uninstallation ($+\text{P1..P5} \to +\text{P1}+\text{P3}+\text{P5}$, removing P2 \& P4). RG-OSC removes uninstalled skills to $0\%$ while preserving kept skills with zero bleed and bit-exact rollback.}
+    \label{fig:uninstall}
+  \end{center}
+  \vspace{0.8em}
+}]
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

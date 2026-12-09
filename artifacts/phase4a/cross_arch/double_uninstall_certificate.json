@@ -1,0 +1,21 @@
+{
+  "status": "CERTIFIED",
+  "method": "cross_arch_double_uninstall",
+  "task": "+P1+P3+P5",
+  "base_model_id": "microsoft/Phi-4-mini-instruct",
+  "modified_param_pct": 0.8718061599316892,
+  "bit_exact_rollback": true,
+  "delta_wikitext2_ppl": 0.3634455173716784,
+  "delta_gsm8k_acc": -0.015625,
+  "delta_ifeval_pass_rate": 0.0,
+  "format_bleed_count": 0,
+  "thresholds": {
+    "max_modified_param_pct": 1.5,
+    "max_delta_wikitext2_ppl": 0.5,
+    "min_delta_gsm8k_acc": -0.02,
+    "min_delta_ifeval_pass_rate": -0.035,
+    "max_format_bleed_count": 0
+  },
+  "violations": [],
+  "certified_at_utc": "2026-12-09T13:15:45.028387+00:00"
+}

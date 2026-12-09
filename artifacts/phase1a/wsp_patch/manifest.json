@@ -1,0 +1,58 @@
+{
+  "format_version": "1.0",
+  "base_model_id": "Qwen/Qwen3.5-0.8B",
+  "base_checksum_sha256": "123a749dfb79bb418e3cf06ed63e03b55249a59a6f9dadeda38fa199e8f7980f",
+  "patched_checksum_sha256": "3985cd4c81f1ed356de2561fff0982d6092c8be0a852e280365cce66751b5e75",
+  "modified_tensors": [
+    {
+      "name": "model.layers.15.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 64015,
+      "total_elements": 3670016,
+      "checksum_before": "c2ea638e54e81b082d76374d9185e42a1764f9a3cec6b2d77b9b4661ee4e5cbf",
+      "checksum_after": "1295e3562a6347c961b0af6c1795abb87c3fbeb62d28a4e6db7e57af8735bee3"
+    },
+    {
+      "name": "model.layers.19.mlp.down_proj.weight",
+      "shape": [
+        1024,
+        3584
+      ],
+      "dtype": "torch.bfloat16",
+      "num_modified": 63207,
+      "total_elements": 3670016,
+      "checksum_before": "8d00e318d11933a9c6460360edcba235857f32ccdb4d164203a1182dfd71d566",
+      "checksum_after": "9470b00ac312f82f87387f02333d4a852521f052721051226add032ea48c3748"
+    }
+  ],
+  "total_model_params": 752393024,
+  "modified_param_count": 127222,
+  "modified_param_pct": 0.01690898186743422,
+  "edit_metadata": {
+    "method": "zero_gradient_wsp",
+    "layers": [
+      15,
+      19
+    ],
+    "top_k_cols": 64,
+    "alpha": 1.0,
+    "tail_tokens": 64,
+    "practice_count": 16,
+    "looping_count": 8,
+    "clean_count": 8,
+    "partition_mode": "length_median_fallback",
+    "top_singular_values": {
+      "15": 2.864001989364624,
+      "19": 4.82122802734375
+    },
+    "mean_col_alignment": {
+      "15": 0.027648109942674637,
+      "19": 0.020652882754802704
+    }
+  },
+  "created_at_utc": "2026-12-08T18:22:17.696528+00:00"
+}

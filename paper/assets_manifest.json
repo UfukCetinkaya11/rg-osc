@@ -1,0 +1,29 @@
+{
+  "source_json_sha256": {
+    "phase2/phase2_scorecard.json": "3b890b0341823b90337116d43ac2a1dc5e52355cb17b488024b6a9f13249d163",
+    "phase2_1/phase2_1_scorecard.json": "f48401844d8613583e35b2fcb96d6dd9d2460e91ec176420eaa771d1e0dd2958",
+    "phase2_2/phase2_2_scorecard.json": "7b696555ed50bcc780e4099982c6285d78e4622556a9ac03285be4c7c8a91157",
+    "phase3a/phase3a_scorecard.json": "370d46d851747047afedc2a5212ac7d30f5f44eee13100c2260f9b9af235ab56",
+    "phase3b/phase3b_scorecard.json": "a652ccebf5a74dcffd5ac6f6ffbb6067ee2ced24c6825a5ccaf211393db9b950",
+    "phase4a/phase4a_ablations_scorecard.json": "dd671d06ae48d371314ba14dfe7e192ca8d27f752e4c5760f8758367a7289d26",
+    "phase4a/cross_arch/phase4a_cross_arch_scorecard.json": "718b072fe4f803d14bd54a441a2a82a5b59a146aa62464bd6fc39edfb43fad22",
+    "phase4a/p5_gsm8k_diagnostic.json": "8fa6079f7a41928239efbb40f6f2f93ff3fa5fb7b4b6db708ee24c4b8ccb8e8a"
+  },
+  "generated_tables": {
+    "tab1_qwen4b_ablations.tex": "bb88040ca229115ccf7470c6a0d1172042b04434ce3dc5cb42a612014bc9a296",
+    "tab2_phi4mini_cross_arch.tex": "5ac5429301255358e7d7a8cbada000d66b031f4db4fe53183dbcf2f163234f3d",
+    "tab3_surgical_uninstall.tex": "941a979da587f8b6dce680693599f35331e8fb1fe269a14f0418f8182eaa8cab",
+    "tab4_phase2_1_ablation.tex": "c4bdc7eb3e2ce9f87bae9119c33b45e3cdec0933ff39a51651d861fa4401bc01",
+    "tab5_p5_diagnostic.tex": "a0a00f7f378856745fd7908abb2984676c5ec671ec89158ef025d06b40a79624"
+  },
+  "generated_figures": {
+    "fig1_degradation_curves.pdf": "0ca0f9e7cdc6a1750872bdc4f85d04a846e3889ff47049423e6bd8e39185b350",
+    "fig1_degradation_curves.png": "d530142a20bfe916a3d87d313ce8a278be179b56666f4b1fa70078661bebc1c0",
+    "fig2_sparsity_frontier.pdf": "42f4f0bbc33b5af21afc3ba373077e873e9b31a43cb27c6511861edeea787d62",
+    "fig2_sparsity_frontier.png": "4251a2b13fff4ae0d6198dcdf1539f15cffb8b97209ab7aba5028d0ddd5d7c37",
+    "fig3_geometric_ablation.pdf": "5f242b6aa97ce6db2bf67af8aa7b8c60aec262ab5fecc7090e8592177183d5c5",
+    "fig3_geometric_ablation.png": "6366040d1f965c1f83feb15af58e5491b6626ffb1576d2ca466caa0b3dbbd36e",
+    "fig4_surgical_uninstall.pdf": "879bbee4800764526eaa37d604c8cce7fdf2b7e8423d5b07568877154514311c",
+    "fig4_surgical_uninstall.png": "d71f3bd66deafe9f05036a439ec8b3c4de0dbe198e05d3c38e6f5351d25f95e9"
+  }
+}

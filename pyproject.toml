@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rg-osc"
+version = "0.1.0"
+description = "Reasoning-Guided Orthogonal Subspace Compilation (RG-OSC)"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.4.0",
+    "transformers>=4.57.0",
+    "safetensors>=0.4.5",
+    "datasets>=2.20.0",
+    "accelerate>=1.0.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+    "pytest>=8.0.0",
+]
+paper = [
+    "matplotlib>=3.9.0",
+]
+
+[project.scripts]
+rg-osc = "rg_osc.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/UfukCetinkaya11/rg-osc"
+Repository = "https://github.com/UfukCetinkaya11/rg-osc"
+Patches = "https://huggingface.co/AgitByte/rg-osc-patches"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+mypy_path = "src"
+packages = ["rg_osc"]
+warn_unused_ignores = true
+
+[[tool.mypy.overrides]]
+module = ["transformers.*", "datasets.*", "safetensors.*", "accelerate.*", "matplotlib.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

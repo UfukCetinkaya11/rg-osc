@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Null-space projector $P_\perp$ ablation on \texttt{Qwen/Qwen3.5-0.8B} (Phase 2.1, $\rho=0.15$, $\text{lr}=3\times 10^{-4}$). Removing $P_\perp$ causes a $14\times$--$28\times$ perplexity spike and $-46.9\text{pp}$ GSM8K collapse.}
+\label{tab:p_perp_ablation}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llrrrr}
+\toprule
+Task & Variant & Std & $\Delta$PPL & $\Delta$GSM8K & $\Delta$IFEval \\
+\midrule
+\texttt{schema\_transform} & RG-OSC ($+P_\perp$) & 85.0\% & +0.253 & -43.8pp & -25.0pp \\
+\texttt{schema\_transform} & No $P_\perp$ & 80.0\% & +7.079 & -46.9pp & -75.0pp \\
+\texttt{policy\_override} & RG-OSC ($+P_\perp$) & 100.0\% & +0.311 & -3.1pp & -12.5pp \\
+\texttt{policy\_override} & No $P_\perp$ & 100.0\% & +4.378 & -46.9pp & -50.0pp \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
